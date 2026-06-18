@@ -1,0 +1,23 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        // Tambahkan product_name ke order_items untuk product snapshot
+        Schema::table('order_items', function (Blueprint $table) {
+            $table->string('product_name')->nullable()->after('product_id');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('order_items', function (Blueprint $table) {
+            $table->dropColumn('product_name');
+        });
+    }
+};
